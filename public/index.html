@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chatbot - WhatsApp & Web</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>🤖 AI Chat</h1>
+          <p class="subtitle">Powered by OpenAI</p>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>WhatsApp Bot</h3>
+          <button id="startBotBtn" class="btn btn-primary btn-block">
+            ▶ Start WhatsApp Bot
+          </button>
+          <button id="stopBotBtn" class="btn btn-danger btn-block" disabled>
+            ⏹ Stop WhatsApp Bot
+          </button>
+          <div id="botStatus" class="status-indicator">
+            <span class="status-dot off"></span>
+            <span class="status-text">Bot Offline</span>
+          </div>
+          <p class="status-help">
+            Scan the QR code with WhatsApp to connect
+          </p>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Web Chat</h3>
+          <button id="clearChatBtn" class="btn btn-secondary btn-block">
+            🗑 Clear History
+          </button>
+          <div class="session-info">
+            <small>Session ID: <code id="sessionId"></code></small>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Instructions</h3>
+          <div class="instructions">
+            <ol>
+              <li>Add your OpenAI API key to .env file</li>
+              <li>Start the WhatsApp bot to use on mobile</li>
+              <li>Or use this web interface below</li>
+              <li>Chat with AI powered by GPT-3.5</li>
+            </ol>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="chat-container">
+        <div class="chat-header">
+          <h2>AI Chat Assistant</h2>
+          <p class="chat-subtitle">Ask me anything!</p>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="message assistant-message">
+            <div class="message-content">
+              👋 Hello! I'm an AI assistant. How can I help you today?
+            </div>
+            <div class="message-time">now</div>
+          </div>
+        </div>
+
+        <form id="chatForm" class="chat-input-area">
+          <input
+            type="text"
+            id="messageInput"
+            class="message-input"
+            placeholder="Type your message here..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-send">
+            <span>Send</span>
+            <span class="send-icon">📤</span>
+          </button>
+        </form>
+
+        <div id="loadingIndicator" class="loading hidden">
+          <span class="spinner"></span>
+          <span>AI is thinking...</span>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
